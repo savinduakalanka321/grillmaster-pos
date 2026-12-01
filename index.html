@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GrillMaster POS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================== Sidebar (desktop) / Bottom bar (mobile) ===================== -->
+  <aside class="sidebar">
+    <div class="brand">🔥 <span>GRILL<b>MASTER</b></span></div>
+    <nav class="nav">
+      <button class="nav-btn active" data-page="dashboard"><span>📊</span><em>Dashboard</em></button>
+      <button class="nav-btn" data-page="pos"><span>🍔</span><em>New Order</em></button>
+      <button class="nav-btn" data-page="orders"><span>🧾</span><em>Orders</em></button>
+      <button class="nav-btn" data-page="products"><span>📦</span><em>Products</em></button>
+      <button class="nav-btn" data-page="customers"><span>👥</span><em>Customers</em></button>
+    </nav>
+    <p class="sidebar-foot">Cashier: Admin</p>
+  </aside>
+
+  <main class="main">
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <section id="page-dashboard" class="page active">
+      <header class="page-head">
+        <div>
+          <h1>Dashboard</h1>
+          <p id="todayText">Today</p>
+        </div>
+        <button class="btn btn-primary" data-goto="pos">+ New Order</button>
+      </header>
+
+      <div class="stats">
+        <div class="stat"><span>💰</span><div><p>Today's Sales</p><h3 id="statSales">Rs. 0.00</h3></div></div>
+        <div class="stat"><span>🧾</span><div><p>Today's Orders</p><h3 id="statOrders">0</h3></div></div>
+        <div class="stat"><span>🍔</span><div><p>Products</p><h3 id="statProducts">0</h3></div></div>
+        <div class="stat"><span>👥</span><div><p>Customers</p><h3 id="statCustomers">0</h3></div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Recent Orders</h2><button class="link" data-goto="orders">View all →</button></div>
+        <div class="table-wrap"><table class="table" id="recentTable"></table></div>
+      </div>
+    </section>
+
+    <!-- ===================== POS / NEW ORDER ===================== -->
+    <section id="page-pos" class="page">
+      <div class="pos-layout">
+
+        <!-- Menu -->
+        <div class="pos-menu">
+          <header class="page-head">
+            <div><h1>Menu</h1><p>Tap an item to add it to the order</p></div>
+          </header>
+
+          <div class="toolbar">
+            <input type="search" id="menuSearch" class="input" placeholder="🔍 Search menu...">
+          </div>
+          <div class="tabs" id="categoryTabs">
+            <button class="tab active" data-cat="All">All</button>
+            <button class="tab" data-cat="Burgers">🍔 Burgers</button>
+            <button class="tab" data-cat="Fries">🍟 Fries</button>
+            <button class="tab" data-cat="Drinks">🥤 Drinks</button>
+          </div>
+
+          <div class="menu-grid" id="menuGrid"></div>
+        </div>
+
+        <!-- Cart / Order summary -->
+        <aside class="cart" id="cart">
+          <div id="editBanner" class="edit-banner hidden"></div>
+          <h2>Current Order</h2>
+
+          <label class="label">Customer</label>
+          <select id="customerSelect" class="input"></select>
+
+          <div class="cart-items" id="cartItems"></div>
+
+          <div class="cart-summary">
+            <div><span>Subtotal</span><span id="subtotal">Rs. 0.00</span></div>
+            <div class="discount-row">
+              <span>Discount %</span>
+              <input type="number" id="discountInput" class="input small" min="0" max="100" value="0">
+            </div>
+            <div><span>Discount</span><span id="discountAmount">- Rs. 0.00</span></div>
+            <div class="grand"><span>Total</span><span id="total">Rs. 0.00</span></div>
+          </div>
+
+          <div class="cart-actions">
+            <button class="btn btn-ghost" id="clearCartBtn">Clear</button>
+            <button class="btn btn-primary" id="placeOrderBtn">Place Order</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Mobile: cart එකට යන floating button එක -->
+      <button class="cart-fab" id="cartFab">🛒 <span id="fabCount">0</span> · <span id="fabTotal">Rs. 0</span></button>
+    </section>
+
+    <!-- ===================== ORDERS ===================== -->
+    <section id="page-orders" class="page">
+      <header class="page-head">
+        <div><h1>Orders</h1><p>View, edit and delete orders</p></div>
+        <button class="btn btn-primary" data-goto="pos">+ New Order</button>
+      </header>
+      <div class="toolbar">
+        <input type="search" id="orderSearch" class="input" placeholder="🔍 Search by order ID or customer...">
+        <select id="orderStatusFilter" class="input">
+          <option value="All">All statuses</option>
+          <option>Pending</option>
+          <option>Preparing</option>
+          <option>Completed</option>
+          <option>Cancelled</option>
+        </select>
+      </div>
+      <div class="panel"><div class="table-wrap"><table class="table" id="ordersTable"></table></div></div>
+    </section>
+
+    <!-- ===================== PRODUCTS ===================== -->
+    <section id="page-products" class="page">
+      <header class="page-head">
+        <div><h1>Products</h1><p>Manage burgers, fries and drinks</p></div>
+        <button class="btn btn-primary" id="addProductBtn">+ Add Product</button>
+      </header>
+      <div class="toolbar">
+        <input type="search" id="productSearch" class="input" placeholder="🔍 Search products...">
+      </div>
+      <div class="panel"><div class="table-wrap"><table class="table" id="productsTable"></table></div></div>
+    </section>
+
+    <!-- ===================== CUSTOMERS ===================== -->
+    <section id="page-customers" class="page">
+      <header class="page-head">
+        <div><h1>Customers</h1><p>Manage your customer list</p></div>
+        <button class="btn btn-primary" id="addCustomerBtn">+ Add Customer</button>
+      </header>
+      <div class="toolbar">
+        <input type="search" id="customerSearch" class="input" placeholder="🔍 Search by name or phone...">
+      </div>
+      <div class="panel"><div class="table-wrap"><table class="table" id="customersTable"></table></div></div>
+    </section>
+
+  </main>
+
+  <!-- ===================== Modal (popup) ===================== -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <div class="modal-head no-print">
+        <h2 id="modalTitle">Title</h2>
+        <button class="icon-btn" id="modalClose">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/pos.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/customers.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
